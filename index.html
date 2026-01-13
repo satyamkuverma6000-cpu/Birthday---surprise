@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultimate Birthday Surprise</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    background:linear-gradient(120deg,#ff9a9e,#fad0c4);
+    text-align:center;
+}
+
+section{
+    width:100vw;
+    height:100vh;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+    color:white;
+}
+
+section.active{
+    display:flex;
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:50px;
+    margin-bottom:20px;
+    color:#ff0055;
+}
+
+p{
+    font-size:22px;
+    max-width:700px;
+    margin:10px 0;
+}
+
+button{
+    margin-top:30px;
+    padding:12px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#ff4b6e;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* CAT ANIMATION */
+.cat{
+    font-size:90px;
+    animation:catDance 1s infinite alternate;
+    margin:15px 0;
+}
+
+@keyframes catDance{
+    from{transform:translateX(-20px) rotate(-5deg);}
+    to{transform:translateX(20px) rotate(5deg);}
+}
+
+/* FLOATING ELEMENTS */
+.float{
+    position:absolute;
+    font-size:28px;
+    animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    to{transform:translateY(-900px) rotate(360deg); opacity:0;}
+}
+
+/* WALKING CAT */
+.walk{
+    position:absolute;
+    bottom:40px;
+    left:-150px;
+    font-size:80px;
+    animation:walk 8s linear infinite;
+}
+
+@keyframes walk{
+    from{left:-150px;}
+    to{left:110%;}
+}
+
+/* CONFETTI */
+.confetti{
+    position:absolute;
+    top:-10px;
+    font-size:24px;
+    animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* MUSIC ICON */
+.music-note{
+    position:absolute;
+    top:20px;
+    right:20px;
+    font-size:30px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" loop></audio>
+<div class="music-note" onclick="toggleMusic()">🎵</div>
+
+<!-- PAGES -->
+
+<!-- PAGE 1 -->
+<section class="active">
+    <h1>Hey My Love ❤️</h1>
+    <p>Aaj ka din sirf tumhare liye hai… ek digital surprise 💖</p>
+    <button onclick="nextPage()">Start 🎉</button>
+</section>
+
+<!-- PAGE 2 -->
+<section>
+    <h1>Happy Birthday 🎂</h1>
+    <p>May your day be full of joy, smiles and endless love 🌸</p>
+    <div class="cat">🐱🎈</div>
+    <button onclick="nextPage()">Next 🎁</button>
+</section>
+
+<!-- PAGE 3 -->
+<section>
+    <h1>Look Who’s Dancing 🐱</h1>
+    <p>This little kitty is dancing just for you 😻</p>
+    <div class="cat">🐱💃</div>
+    <button onclick="nextPage()">Next 😘</button>
+</section>
+
+<!-- PAGE 4 -->
+<section>
+    <h1>Special Shayari 💌</h1>
+    <p>
+        "Tere bina adhoora hoon main,<br>
+        Har pal sirf tera sochta hoon main,<br>
+        Tum meri zindagi ho meri jaan,<br>
+        You are my life, meri shaan."
+    </p>
+    <div class="cat">🐱💖</div>
+    <button onclick="nextPage()">Next 💐</button>
+</section>
+
+<!-- PAGE 5 -->
+<section>
+    <h1>Hearts & Stars ❤️🌟</h1>
+    <p>Har dil yahi kahe, tum meri duniya ho 💕</p>
+    <div class="cat">🐱💞</div>
+    <button onclick="nextPage()">Next 🌟</button>
+</section>
+
+<!-- PAGE 6 -->
+<section>
+    <h1>Forever Yours 💍</h1>
+    <p>Har janam sirf tumhare saath 🌸</p>
+    <div class="cat">🐱🎂❤️</div>
+    <button onclick="nextPage()">Final Surprise 🎉</button>
+</section>
+
+<!-- PAGE 7 -->
+<section>
+    <h1>I Love You 💖</h1>
+    <p>
+        Happy Birthday meri jaan 💐<br>
+        Tum meri zindagi ho 🌍<br>
+        You are my life, aur hamesha rahoge 💕
+    </p>
+    <div class="cat">🐱🎉💖</div>
+</section>
+
+<!-- WALKING CAT -->
+<div class="walk">🐱</div>
+
+<script>
+let page=0;
+let pages=document.querySelectorAll("section");
+
+function nextPage(){
+    pages[page].classList.remove("active");
+    page++;
+    pages[page].classList.add("active");
+}
+
+/* Floating Hearts/Stars/Flowers */
+setInterval(()=>{
+    let floatEl=document.createElement("div");
+    floatEl.className="float";
+    const emojis=["❤️","💖","💘","💞","🌸","⭐"];
+    floatEl.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+    floatEl.style.left=Math.random()*100+"vw";
+    document.body.appendChild(floatEl);
+    setTimeout(()=>floatEl.remove(),6000);
+},300);
+
+/* Confetti on last page */
+for(let i=0;i<30;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.innerHTML="🎉";
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDelay=Math.random()*5+"s";
+    document.body.appendChild(c);
+}
+
+/* Music control */
+let music=document.getElementById("bgMusic");
+function toggleMusic(){
+    if(music.paused) music.play();
+    else music.pause();
+}
+</script>
+
+</body>
+</html>
